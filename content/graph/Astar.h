@@ -46,7 +46,7 @@ struct AStar {
 			if (g != dist[u]) continue;
 			if (u == t) return g;
 			for (const auto& [v, w] : adj[u]) {
-				T ng = g + w;
+				ll ng = g + w;
 				if (seen[v] != timer || ng < dist[v]) {
 					seen[v] = timer;
 					dist[v] = ng;

@@ -5,7 +5,7 @@
 #pragma once
 
 bool isBipartite(ll vertices,vector<vector<ll>>& adj) {
-    vector<ll> side(n, -1);
+    vector<ll> side(vertices, -1);
     bool is_bipartite = true;
     queue<ll> q;
     for (ll st = 0; st < vertices; st++) {
