@@ -1,31 +1,45 @@
 /**
- * Author: Lucian Bicsi
- * Date: 2017-10-31
- * License: CC0
- * Source: folklore
- * Description: Zero-indexed max-tree. Bounds are inclusive to the left and exclusive to the right.
- * Can be changed by modifying T, f and unit.
- * Time: O(\log N)
- * Status: stress-tested
+ * Author: 
+ * Description: Useful for answering range queries over an array efficiently. Change merge method.
+ * Time: query : O(log(n)), update : O(log(n))
  */
 #pragma once
 
-struct Tree {
-	typedef int T;
-	static constexpr T unit = INT_MIN;
-	T f(T a, T b) { return max(a, b); } // (any associative fn)
-	vector<T> s; int n;
-	Tree(int n = 0, T def = unit) : s(2*n, def), n(n) {}
-	void update(int pos, T val) {
-		for (s[pos += n] = val; pos /= 2;)
-			s[pos] = f(s[pos * 2], s[pos * 2 + 1]);
-	}
-	T query(int b, int e) { // query [b, e)
-		T ra = unit, rb = unit;
-		for (b += n, e += n; b < e; b /= 2, e /= 2) {
-			if (b % 2) ra = f(ra, s[b++]);
-			if (e % 2) rb = f(s[--e], rb);
-		}
-		return f(ra, rb);
-	}
+struct SegTree {
+    ll n;
+    vector<ll> tree;
+    const ll NEUTRAL = LLONG_MIN;
+
+    ll merge(ll a, ll b) {return max(a, b);}
+
+    SegTree(ll size) {n = size; tree.assign(4*n, NEUTRAL);}
+
+    void build(const vector<ll>& arr, ll node, ll start, ll end) {
+        if (start == end) {tree[node] = arr[start]; return;}
+        ll mid = (start + end) / 2;
+        build(arr, 2 * node, start, mid);
+        build(arr, 2 * node + 1, mid + 1, end);
+        tree[node] = merge(tree[2 * node], tree[2 * node + 1]);
+    }
+
+    void update(ll node, ll start, ll end, ll idx, ll val) {
+        if (start == end) {tree[node] = val; return;}
+        ll mid = (start + end) / 2;
+        if (idx <= mid) update(2 * node, start, mid, idx, val);
+        else update(2 * node + 1, mid + 1, end, idx, val);
+        tree[node] = merge(tree[2 * node], tree[2 * node + 1]);
+    }
+
+    ll query(ll node, ll start, ll end, ll l, ll r) {
+        if (r < start || end < l) return NEUTRAL;
+        if (l <= start && end <= r) return tree[node]; 
+        ll mid = (start + end) / 2;
+        ll left_res = query(2 * node, start, mid, l, r);
+        ll right_res = query(2 * node + 1, mid + 1, end, l, r);
+        return merge(left_res, right_res);
+    }
+
+    void build(const vector<ll>& arr) { build(arr, 1, 0, n - 1); }
+    void update(ll idx, ll val) { update(1, 0, n - 1, idx, val); }
+    ll query(ll l, ll r) { return query(1, 0, n - 1, l, r); }
 };

@@ -1,24 +1,23 @@
 /**
- * Author: Lukas Polacek
- * Date: 2009-10-26
- * License: CC0
- * Source: folklore
- * Description: Disjoint-set data structure.
- * Time: $O(\alpha(N))$
+ * Author: 
+ * Description: Basic union find structure.
+ * Time: find : O(\alpha(n)), join : O(\alpha(n))
  */
 #pragma once
 
 struct UF {
-	vi e;
-	UF(int n) : e(n, -1) {}
-	bool sameSet(int a, int b) { return find(a) == find(b); }
-	int size(int x) { return -e[find(x)]; }
-	int find(int x) { return e[x] < 0 ? x : e[x] = find(e[x]); }
-	bool join(int a, int b) {
+	vector<ll> parent;
+	UF(ll n) : parent(n, -1) {}
+	ll size(ll x) { return -parent[find(x)]; }
+	ll find(ll x) { 
+		return parent[x] < 0 ? x : parent[x] = find(parent[x]); 
+	}
+	bool join(ll a, ll b) {
 		a = find(a), b = find(b);
 		if (a == b) return false;
-		if (e[a] > e[b]) swap(a, b);
-		e[a] += e[b]; e[b] = a;
+		if (parent[a] > parent[b]) swap(a, b);
+		parent[a] += parent[b]; 
+		parent[b] = a;
 		return true;
 	}
 };

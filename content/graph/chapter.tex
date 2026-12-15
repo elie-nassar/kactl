@@ -1,18 +1,23 @@
 \chapter{Graph}
 
-\section{Fundamentals}
+\section{Shortest path}
 	\kactlimport{BellmanFord.h}
 	\kactlimport{FloydWarshall.h}
-	\kactlimport{TopoSort.h}
+	\kactlimport{Dijsktra.h}
+	\kactlimport{Astar.h}
 
 \section{Network flow}
+	\kactlimport{EdmondsKarp.h}
 	\kactlimport{PushRelabel.h}
 	\kactlimport{MinCostMaxFlow.h}
-	\kactlimport{EdmondsKarp.h}
-	% \kactlimport{Dinic.h}
+	\kactlimport{Dinic.h}
 	\kactlimport{MinCut.h}
 	\kactlimport{GlobalMinCut.h}
 	\kactlimport{GomoryHu.h}
+
+\section{Minimum spanning tree}
+	\kactlimport{Prim.h}
+	\kactlimport{Kruskal.h}
 
 \section{Matching}
 	\kactlimport{HopcroftKarp.h}
@@ -27,9 +32,6 @@
 	\kactlimport{2sat.h}
 	\kactlimport{EulerWalk.h}
 
-\section{Coloring}
-	\kactlimport{EdgeColoring.h}
-
 \section{Heuristics}
 	\kactlimport{MaximalCliques.h}
 	\kactlimport{MaximumClique.h}
@@ -43,7 +45,21 @@
 	\kactlimport{LinkCutTree.h}
 	\kactlimport{DirectedMST.h}
 
-\section{Math}
+\section{Other problems}
+	\kactlimport{Bipartite.h}
+
+\section{Theorems}
+	.
+	\subsection{Hall's mariage theorem}
+		A bipartite graph $G=(U,V,E)$ has a perfect matching iff $\forall X \subset U,|N_G(X)|\ge|X|$.
+
+
+	\subsection{Kirchhoff theorem}
+		Let $G$ be a simple undirected graph. Let $A$ be the adjacency matrix of $G$ and $D$ be he degree matrix of 
+		$G$ : $D_{i,i} = \delta_G(i)$. Then, all cofactors of the Laplacian matrix $L=D-A$ are equal to each other and they are equal 
+		to the number of spanning trees on the graph $G$.
+
+
 	\subsection{Number of Spanning Trees}
 		% I.e. matrix-tree theorem.
 		% Source: https://en.wikipedia.org/wiki/Kirchhoff%27s_theorem
